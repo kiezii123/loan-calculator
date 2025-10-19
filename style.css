@@ -1,0 +1,200 @@
+body {
+    font-family: 'Sarabun', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* เปลี่ยนจาก center เป็น flex-start */
+    min-height: 100vh;
+    margin: 0;
+    padding-top: 50px; /* เพิ่ม padding ด้านบน */
+    background-color: #f0f4f7;
+    color: #333;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    text-align: center;
+}
+
+h1 {
+    color: #004d9c; /* สีน้ำเงินเข้มคล้าย UOB */
+    margin-bottom: 30px;
+    font-size: 2.2em;
+    font-weight: normal;
+}
+
+.calculator-box {
+    background-color: #ffffff;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    padding: 30px 40px;
+}
+
+.calculator-box h2 {
+    background-color: #e6f0ff; /* สีฟ้าอ่อน */
+    color: #004d9c;
+    padding: 15px;
+    margin: -30px -40px 30px -40px; /* ขยาย H2 ให้เต็มความกว้างของ box */
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    font-size: 1.4em;
+    font-weight: normal;
+    text-align: center;
+}
+
+.form-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    flex-wrap: wrap; /* ให้ขึ้นบรรทัดใหม่เมื่อหน้าจอเล็ก */
+}
+
+.form-row label {
+    flex: 1;
+    text-align: right;
+    padding-right: 15px;
+    font-size: 1.05em;
+    color: #555;
+    min-width: 200px; /* เพื่อให้ label ไม่หดมากเกินไป */
+}
+
+.form-row input[type="number"] {
+    flex: 0 0 150px; /* กำหนดความกว้างคงที่ */
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+    text-align: right;
+    box-sizing: border-box;
+}
+
+.form-row .unit {
+    flex: 0 0 40px; /* กำหนดความกว้างคงที่ */
+    text-align: left;
+    padding-left: 10px;
+    font-size: 1em;
+    color: #555;
+}
+
+.buttons {
+    margin-top: 30px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.buttons button {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    min-width: 120px;
+    margin: 0 10px;
+}
+
+.buttons button:first-child {
+    background-color: #007bff; /* สีน้ำเงินหลัก */
+    color: white;
+}
+
+.buttons button:first-child:hover {
+    background-color: #0056b3;
+}
+
+.buttons .reset-button {
+    background-color: #6c757d; /* สีเทา */
+    color: white;
+}
+
+.buttons .reset-button:hover {
+    background-color: #5a6268;
+}
+
+.result-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px dashed #e0e0e0;
+    font-size: 1.15em;
+    font-weight: bold;
+    color: #004d9c;
+    flex-wrap: wrap;
+}
+
+.result-row label {
+    flex: 1;
+    text-align: right;
+    padding-right: 15px;
+    min-width: 200px;
+}
+
+.result-row .result-value {
+    flex: 0 0 150px;
+    text-align: right;
+    color: #d9534f; /* สีแดงสำหรับผลลัพธ์ */
+    font-size: 1.2em;
+}
+
+.result-row .unit {
+    flex: 0 0 40px;
+    text-align: left;
+    padding-left: 10px;
+    font-size: 1em;
+    color: #555;
+    font-weight: normal;
+}
+
+.note {
+    font-size: 0.85em;
+    color: #888;
+    margin-top: 25px;
+    text-align: left;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .calculator-box {
+        padding: 20px 25px;
+    }
+
+    .calculator-box h2 {
+        margin: -20px -25px 25px -25px;
+    }
+
+    .form-row, .result-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-row label, .result-row label {
+        text-align: left;
+        padding-right: 0;
+        margin-bottom: 8px;
+        min-width: unset;
+    }
+
+    .form-row input[type="number"], .result-row .result-value {
+        width: 100%;
+        flex: unset;
+    }
+
+    .form-row .unit, .result-row .unit {
+        width: 100%;
+        text-align: right;
+        padding-left: 0;
+        margin-top: 5px;
+        margin-bottom: 15px;
+    }
+
+    .buttons button {
+        width: calc(50% - 20px);
+        margin: 5px;
+    }
+}

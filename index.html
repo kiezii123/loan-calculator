@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ตารางคำนวณเงินกู้</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>ตารางคำนวณเงินกู้</h1>
+
+        <div class="calculator-box">
+            <h2>คำนวณหาวงเงินกู้ที่สามารถกู้ได้</h2>
+
+            <div class="form-row">
+                <label for="monthlyIncome">ระบุรายได้ประจำต่อเดือน* :</label>
+                <input type="number" id="monthlyIncome" placeholder="เช่น 50,000">
+                <span class="unit">บาท</span>
+            </div>
+
+            <div class="form-row">
+                <label for="otherIncome">รายได้อื่นๆ ต่อเดือน (ถ้ามี) :</label>
+                <input type="number" id="otherIncome" value="0">
+                <span class="unit">บาท</span>
+            </div>
+
+            <div class="form-row">
+                <label for="otherDebts">ภาระหนี้อื่นๆ ต่อเดือน (ถ้ามี) :</label>
+                <input type="number" id="otherDebts" value="0">
+                <span class="unit">บาท</span>
+            </div>
+
+            <div class="form-row">
+                <label for="interestRate">ระบุอัตราดอกเบี้ยสูงสุดของโปรโมชั่นที่คุณเลือก :</label>
+                <input type="number" id="interestRate" step="0.01" placeholder="เช่น 7.00">
+                <span class="unit">%</span>
+            </div>
+
+            <div class="form-row">
+                <label for="loanTerm">ระบุระยะเวลา :</label>
+                <input type="number" id="loanTerm" placeholder="เช่น 30">
+                <span class="unit">ปี</span>
+            </div>
+
+            <div class="buttons">
+                <button onclick="calculateLoanEligibility()">คำนวณ</button>
+                <button onclick="resetForm()" class="reset-button">ล้างข้อมูล</button>
+            </div>
+
+            <div class="result-row">
+                <label>วงเงินกู้โดยประมาณ :</label>
+                <span id="estimatedLoanAmount" class="result-value"></span>
+                <span class="unit">บาท</span>
+            </div>
+
+            <p class="note">* ลูกค้าต้องมีรายได้รวมขั้นต่ำ 20,000 บาทต่อเดือน (รวมรายได้ของผู้กู้ร่วม-ถ้ามี) สำหรับ UOB Home Loan</p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
